@@ -1,0 +1,62 @@
+# baysoz-xswlattice — Baysöz Labs <baysozlabs@proton.me>
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-xswlattice"
+version = "1.0.0"
+description = "Offline XMLDSig/SAML signature-scope differential oracle with XSW adversarial forge and SARIF CI gates — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+maintainers = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+keywords = [
+  "appsec",
+  "redteam",
+  "saml",
+  "xmldsig",
+  "signature-wrapping",
+  "xsw",
+  "sarif",
+  "baysöz-labs",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = ["defusedxml>=0.7.1,<1"]
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-xswlattice"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-xswlattice/issues"
+Organization = "https://github.com/yazilimbaysoz-svg"
+
+[project.scripts]
+xswlattice = "baysoz_xswlattice.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baysoz_xswlattice"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+strict_markers = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
